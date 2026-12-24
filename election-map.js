@@ -31,6 +31,12 @@ function assess(d,id,year=2026,now=new Date()){
  const party=year===2026?baseline?.party:winner?.[1]||baseline?.party;
  const result={party,color:color(party),striped:false,polls:[],evidence:[],year,state:year===2026?'insufficient':'historical',pattern:'none',competitive:false,disagreement:false,limited:false,label:year===2026?observationLabels.insufficient:observationLabels.historical,reason:year===2026?'暂无可核对的近期地图观察资料；不代表选情稳定。':party?'当届当选党籍。':'本届结果尚未收录。'};
  if(year!==2026)return result;
+ const certified=d.certified2026?.[id];
+ if(certified && now>=new Date('2026-12-04T00:00:00+08:00')){
+  const {name,party,votes}=certified;
+  return {...result,certified,party,color:color(party),state:'elected',
+   label:name+'当选',reason:name+' · '+votes.toLocaleString('en-US')+' 票'};
+ }
  if(U.blackout(now)){result.state='paused';result.label=observationLabels.paused;result.reason='停发期暂停民调与观察提示，仅显示2022当选党籍基准。';return result;}
  result.polls=pollsFor(d,id,now);
  result.evidence=mapEvidenceFor(d,id,now);

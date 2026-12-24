@@ -1,0 +1,30 @@
+.top-nav{gap:clamp(14px,1.65vw,30px)}
+.map-editorial a,#elected a,.elected-card a{pointer-events:auto;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+[data-map-observations][hidden],#elected tr[hidden]{display:none!important}
+#elected,#city-panel{scroll-margin-top:80px}
+.elected-card{border-left:3px solid var(--gold);padding:4px 0 4px 15px;margin:15px 0;line-height:1.8;color:var(--muted);font-size:12px}
+.elected-card strong{font-size:22px;font-weight:500;letter-spacing:.08em;color:var(--text)}
+.elected-card b{font:500 17px/1.6 Georgia,serif;color:var(--text);white-space:nowrap;margin-left:.7em}
+#elected{border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+#elected .seat-bar{display:grid;grid-template-columns:11fr 10fr 1fr;gap:3px;height:10px}
+.seat-bar i:first-child{background:#2879dc}.seat-bar i:nth-child(2){background:#24a967}.seat-bar i:last-child{background:#fff}
+.seat-key,.seat-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:14px;margin:14px 0 28px}
+.seat-key b{color:var(--text);font:normal 26px Georgia,serif;margin-left:.25em}
+.seat-tools{margin:20px 0 10px;font-size:13px}
+.seat-tools select{color:var(--text);background:#132126;border:1px solid var(--line);padding:9px 12px;margin-left:6px}
+#elected table{border-collapse:collapse;width:100%;text-align:left;font-size:16px}
+#elected th,#elected td{padding:14px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+#elected th{color:var(--muted);font-weight:normal;font-size:13px}
+#elected tr>:last-child{text-align:right}
+#elected td:nth-child(3)::before{content:"";display:inline-block;width:.55em;height:.55em;background:white;border-radius:50%;margin-right:.45em}
+#elected [data-party=blue] td:nth-child(3)::before{background:#2879dc}
+#elected [data-party=green] td:nth-child(3)::before{background:#24a967}
+#elected tbody tr:hover{background:#ffffff08}
+.seat-cite{color:var(--muted);font-size:13px;line-height:1.9;margin:20px 0 0}
+@media(max-width:600px){
+ #elected{padding:32px 14px}#elected .section-heading{display:block}
+ #elected h2{font-size:23px;letter-spacing:0}
+ #elected table,#elected th,.seat-key{font-size:clamp(11px,3.35vw,15px)}
+ #elected th,#elected td{padding:13px 1px}
+ .seat-key b{font-size:21px}
+}
