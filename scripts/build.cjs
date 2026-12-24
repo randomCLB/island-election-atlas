@@ -85,8 +85,9 @@ const restricted=process.env.ATLAS_POLL_MODE==='restricted'||U.releaseBlackout(r
 const dist=path.resolve(process.env.ATLAS_DIST_DIR||path.join(root,'dist'));if(dist===root||dist===path.join(root,'public'))throw new Error('Unsafe output directory');fs.rmSync(dist,{recursive:true,force:true});fs.cpSync(path.join(root,'public'),dist,{recursive:true});fs.writeFileSync(path.join(dist,'.nojekyll'),'');
 // Remove restricted survey data from release bytes, not only the interface.
 if(restricted){
+ for(const file of ['score-data.js','score.js','compare.js','compare.html','compare.css'])fs.rmSync(path.join(dist,file),{force:true});
  const page=path.join(dist,'index.html');
- fs.writeFileSync(page,fs.readFileSync(page,'utf8').replace(/<section[^>]* id="six-city-polls"[^>]*>[\s\S]*?<\/section>/,''));
+ fs.writeFileSync(page,fs.readFileSync(page,'utf8').replace(/<p class="seat-cite"><a href="compare.html">.*?<\/p>/g,'').replace(/<a href="compare.html">[^<]*<\/a>/g,'').replace(/<section[^>]* id="six-city-polls"[^>]*>[\s\S]*?<\/section>/,''));
  const guide=path.join(dist,'taipei.html');fs.writeFileSync(guide,fs.readFileSync(guide,'utf8').replace(/<article data-poll-content="true">[\s\S]*?<\/article>/g,''));
  const file=path.join(dist,'election-map-data.js'),pack=M.forRelease(new Date(U.blackoutStart));fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/const pack=.*?;(?=\nfunction)/s,()=> 'const pack='+JSON.stringify(pack)+';'));}
 // GitHub Pages may keep an old asset when only its query string changes.
