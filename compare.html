@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>民调离选票有多远？ · 岛屿选战 2026</title>
+<meta name="description" content="逐县市核对台湾地方选举的民调支持度与开票票数。对照各机构平均偏差，也可以只看双北同场比较。">
+<meta name="theme-color" content="#102126">
+<link rel="stylesheet" href="compare.css">
+<script defer src="score-data.js"></script><script defer src="score.js"></script><script defer src="compare.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="./">岛屿选战</a><a href="#ranking">机构比较</a><a href="#races">逐场查</a><a href="#method">怎么算</a></nav></header>
+<main>
+<section class="lead">
+<div><div class="label">选后复盘　／　2026 县市长选举</div>
+<h1>民调离选票<br>有多远<span>？</span></h1>
+<p>猜中谁赢，未必猜得准票差。把同一场选举的前两名放回民调里，看看哪家的数字更接近开票那一天。</p>
+<a class="back" href="./#elected">回看 22 县市当选名单 ↗</a></div>
+<aside><div class="label">台北市　／　同一场选举，两种读法</div>
+<h2>蔣萬安拿到两人合计票数的 <em>54.05%</em></h2>
+<p>艾普罗测得蔣萬安 44.1%、沈伯洋 37.1%。只看支持这两人的受访者，蔣萬安占 54.31%。</p>
+<div class="example"><span>艾普罗</span><i style="--w:54.31%"></i><b>54.31%</b><span>实际开票</span><i style="--w:54.05%"></i><b>54.05%</b><span>信民协会</span><i style="--w:41.02%"></i><b>41.02%</b></div>
+<small>金色为蔣萬安，灰色为沈伯洋。中线为 50%。</small></aside>
+</section>
+<section id="ranking">
+<div class="label">01　／　机构比较</div>
+<h2>哪家平均偏差最小？</h2>
+<div class="controls">
+<label>公布时间<select id="period"><option value="2026-11-01">11 月 1–17 日</option><option value="2026-11-11">11 月 11–17 日</option><option value="2026-01-01">全年至 11 月 17 日</option></select></label>
+<label>入榜条件<select id="scope"><option value="3">至少 3 个县市</option><option value="2">至少 2 个县市</option><option value="1">全部，含单场</option><option value="pair">只比双北都调查的机构</option></select></label>
+</div>
+<div id="summary" role="status"></div>
+<div id="board"></div>
+<p class="note">单位为百分点。每个县市只取该系列最后一轮，等权计算。点机构名可查看它做过哪些场次。各家覆盖的县市不同，建议再看双北同场比较。</p>
+</section>
+<section id="races">
+<div class="label">02　／　原始数字与开票对照</div>
+<h2>逐场看，差在哪里？</h2>
+<p id="extremes"></p>
+<div class="controls">
+<label>县市<select id="county"></select></label>
+<label>调查系列<select id="series"></select></label>
+<label>排序<select id="order"><option value="asc">偏差小到大</option><option value="desc">偏差大到小</option><option value="date">最近访问优先</option></select></label>
+<button id="reset">清除筛选</button></div>
+<p class="note" id="total" role="status"></p>
+<div id="records"></div>
+</section>
+<section id="method"><div class="label">03　／　口径与出处</div><h2>把两边的分母对齐</h2>
+<div class="columns">
+<div><h3>为什么要换算？</h3>
+<p>民调可能包含未决定、不投票和其他人选。以实际得票前两名为一组，分别算出当选人在这两人中的支持占比和得票占比。两者相减，取绝对值。比如台北，44.1 ÷ (44.1 + 37.1) 与 781,665 ÷ (781,665 + 664,586) 相差 0.26 个百分点。</p>
+<p>若改看两人之间的领先幅度，误差就是表内数字的两倍。表中“方向”只核对这两人谁领先。多人竞选时，本表无法衡量第三名及其余人选的得票分布。数值用未舍入结果排名，显示保留两位小数。</p></div>
+<div><h3>哪些调查进了表？</h3>
+<p>从本站原有 63 份记录中剔除 6 份读者自愿投票及 1 份仅访问草屯镇的调查，再补入 6 份可核对的调查。共收录 62 份，涵盖 17 个县市。按公布日期筛选，同系列同县市取访问结束最晚的一轮，同日取稍晚公布者。全年选项也只保留每组最后一轮。主榜选 11 月公布且至少覆盖三个县市的系列。</p>
+<p>按调查系列归组，信民协会沿用发布系列名，大地民调合并不同委托方。选票意向、会员样本、电话和混合调查均保留方法说明。只取公布的支持度，剔除看好度和模型预测。调查后仍可能发生转向。小样本排名不宜推论机构长期表现。</p></div>
+</div>
+<h3>开票依据</h3><p><a href="https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf">中选会 12 月 4 日公告 ↗</a>　<a href="https://udn.com/vote2026/story/124652/9874224">联合报整理的各地前两名票数 ↗</a>　<a href="https://web.cec.gov.tw/central/article/66717">中选会 12 月 18 日重新审定 ↗</a></p>
+<p class="note">云林采用劉建國 178,338 票、張嘉郡 178,188 票。花莲采用游淑貞 62,786 票、張峻 62,548 票。各份民调来源、样本和限制可在逐场对照中展开。</p></section>
+<noscript>请开启 JavaScript 查看互动比较。</noscript>
+<footer><a href="./">← 岛屿选战</a><a href="#ranking">回到机构比较 ↑</a></footer>
+</main></body></html>
